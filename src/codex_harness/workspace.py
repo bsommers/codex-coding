@@ -55,9 +55,22 @@ def save(root, name, value):
     write(safe(root, ".harness/" + name), json.dumps(value, indent=2) + "\n")
 
 
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key}")
+        result[key] = value
+    return result
+
+
 def read(root, name, default=None):
     p = safe(root, ".harness/" + name)
-    return json.loads(p.read_text()) if p.exists() else default
+    return (
+        json.loads(p.read_text(), object_pairs_hook=unique_keys)
+        if p.exists()
+        else default
+    )
 
 
 def files(root):

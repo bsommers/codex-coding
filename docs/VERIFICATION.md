@@ -12,3 +12,5 @@ timeout_seconds = 120
 ```
 
 Use an argument array without shell syntax. Verify that the suite discovers real tests. Run `codex-harness baseline` before changes. Each later verify reports failed checks that previously passed. Inspect baseline failures separately. Exit 124 indicates timeout, 125 pending setup and 127 unavailable or invalid. Optional checks become mandatory when listed by the selected milestone. Review behavioral acceptance manually before completion.
+
+The acceptance map reports whether each milestone's listed checks and applicable required gates passed on this snapshot. A true value measures check coverage only. Confirm the assertions actually exercise the criterion and obtain any required external approvals before advancing state.

@@ -85,3 +85,11 @@ class Runner(unittest.TestCase):
                 run(*self.args, "direct", lambda p: next(replies))["applied"]
             )
         self.assertFalse((self.r / "src/app.py").exists())
+
+    def test_read_only_proposal(self):
+        def transport(payload):
+            self.assertEqual(payload["tools"], [])
+            self.assertIn("AGENTS.md", payload["input"][0]["content"])
+            return final()
+
+        self.assertEqual(run(self.r, "M01", [], transport=transport)["diff"], "")

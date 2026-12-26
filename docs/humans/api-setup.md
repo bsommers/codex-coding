@@ -27,3 +27,5 @@ architecture = "high"
 ```
 
 If rejected, confirm model access, reasoning and function support. Use low for boilerplate, medium for routine implementation, high for debugging, distributed work, concurrency, architecture, security and review. See [security](../SECURITY.md), [recovery](recovery.md) and the [function calling guide](https://developers.openai.com/api/docs/guides/function-calling/).
+
+Omit --file for milestone analysis with the root instructions and no replacement authority. In isolated and direct modes this still authorizes running the configured checks.

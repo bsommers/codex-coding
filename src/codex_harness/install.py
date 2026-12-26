@@ -18,7 +18,8 @@ def install(
     if rollback and not history:
         raise ValueError("nothing to roll back")
     desired = last["before"] if rollback else render(root, profile, inventory)
-    if bootstrap:
+    bootstrap = bootstrap or last.get("bootstrap", False)
+    if bootstrap and not rollback:
         desired = {("starter/" + k): v for k, v in desired.items()}
         desired["starter/.harness/config.toml"] = desired[
             "starter/.harness/config.toml"
@@ -42,18 +43,25 @@ def install(
         if body is not None:
             owned[name] = digest(body)
     report = {
+        "bootstrap": bootstrap,
         "changes": list(changes),
         "preserved": conflicts,
         "profile": profile,
         "applied": False,
         "next": "Reconcile preserved files, validate, then confirm scope and checks.",
     }
+    if apply and rollback and conflicts:
+        raise ValueError(f"rollback would overwrite edits: {conflicts}")
     if apply and changes:
-        if rollback and conflicts:
-            raise ValueError(f"rollback would overwrite edits: {conflicts}")
         if not rollback:
             history.append(
-                dict(before=changes, owned=owned, profile=profile, inventory=inventory)
+                dict(
+                    bootstrap=bootstrap,
+                    before=changes,
+                    owned=owned,
+                    profile=profile,
+                    inventory=inventory,
+                )
             )
         else:
             history.pop()

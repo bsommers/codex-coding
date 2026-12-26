@@ -30,6 +30,8 @@ def validate(root):
             definitions.add(key)
     if refs - definitions:
         raise ValueError(f"missing definitions {refs - definitions}")
+    if {k for k in definitions if k.startswith("M")} != set(plan):
+        raise ValueError("PLAN and milestones disagree")
     ordered = []
 
     def visit(key, path):
@@ -38,6 +40,14 @@ def validate(root):
         if key in path or key not in plan:
             raise ValueError(f"invalid dependency {key}")
         m = plan[key]
+        for field in ("checks", "acceptance", "dependencies", "deliverables"):
+            values = m[field]
+            if (
+                not isinstance(values, list)
+                or not all(isinstance(v, str) and v for v in values)
+                or len(set(values)) != len(values)
+            ):
+                raise ValueError(f"invalid {field} in {key}")
         if (
             not re.fullmatch("M[0-9]{2,}", key)
             or key not in definitions

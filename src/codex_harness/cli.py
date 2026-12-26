@@ -50,7 +50,7 @@ def parser():
             s.add_argument(
                 "--mode", choices=["propose", "isolated", "direct"], default="propose"
             )
-            s.add_argument("--file", dest="files", action="append", required=True)
+            s.add_argument("--file", dest="files", action="append", default=[])
             s.add_argument("--workflow", default="execution")
             s.add_argument("--resume", action="store_true")
             s.add_argument("--pause", action="store_true")
@@ -112,7 +112,9 @@ def dispatch(a):
                 ],
             )
         if result["applied"] and act != "rollback":
-            result["order"] = validate(root / "starter" if act == "bootstrap" else root)
+            result["order"] = validate(
+                root / "starter" if result["bootstrap"] else root
+            )
         return result
     if act == "doctor":
         return dict(

@@ -63,7 +63,10 @@ def execute(root, cmd, timeout, restricted=False):
 def verify(root, key=None, only=None, restricted=False, persist=True, baseline=False):
     cfg = config(root)
     stamp = fingerprint(root)
-    mandatory = set(read(root, "milestones.json")[key]["checks"]) if key else set()
+    plan = read(root, "milestones.json", {})
+    mandatory = set(plan[key]["checks"]) if key else set()
+    if mandatory - cfg["checks"].keys():
+        raise ValueError("missing milestone checks")
     results = {}
     passed = True
     for name, c in cfg["checks"].items():
@@ -95,7 +98,20 @@ def verify(root, key=None, only=None, restricted=False, persist=True, baseline=F
         if required and code:
             passed = False
     passed = bool(results) and passed and stamp == fingerprint(root)
-    report = dict(fingerprint=stamp, results=results, passed=passed)
+    acceptance = {}
+    for mid, m in plan.items():
+        if key and mid != key:
+            continue
+        gates = m["checks"]
+        satisfied = (
+            passed
+            and bool(gates)
+            and all(results.get(g, {}).get("exit") == 0 for g in gates)
+        )
+        acceptance[mid] = {criterion: satisfied for criterion in m["acceptance"]}
+    report = dict(
+        fingerprint=stamp, results=results, passed=passed, acceptance=acceptance
+    )
     if persist:
         report["record"] = record(root, report, "baseline" if baseline else "evidence")
         if baseline:

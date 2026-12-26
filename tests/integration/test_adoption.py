@@ -77,3 +77,45 @@ class Project(unittest.TestCase):
                 base + f"\n[checks.unit]\ncommand = {cmd!r}\ntimeout_seconds=0.05\n"
             )
             self.assertFalse(verify(r)["passed"])
+
+    def test_bootstrap_upgrade(self):
+        r = self.r
+        (r / ".agents").mkdir()
+        (r / ".agents/skills").symlink_to(r)
+        install(r, "minimal", apply=True, bootstrap=True)
+        self.assertFalse(install(r, apply=True)["changes"])
+        install(r, "standard", apply=True)
+        self.assertTrue((r / "starter/.agents/skills/verification/SKILL.md").exists())
+        self.assertEqual(validate(r / "starter"), ["M01", "M02"])
+        install(r, apply=True, rollback=True)
+        self.assertFalse((r / "starter/.agents/skills/verification/SKILL.md").exists())
+
+    def test_duplicate_plan(self):
+        install(self.r, apply=True)
+        path = self.r / ".harness/milestones.json"
+        path.write_text('{"M01": {}, "M01": {}}')
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            validate(self.r)
+
+    def test_legacy_tutorial_and_regression(self):
+        import re
+        import shutil
+
+        example = Path(__file__).resolve().parents[2] / "examples/legacy-retrofit"
+        shutil.copytree(example, self.r, dirs_exist_ok=True)
+        install(self.r, apply=True, legacy=True)
+        tutorial = (self.r / "README.md").read_text()
+        body = re.search(r"'PY'\n(.*?)\nPY\n", tutorial, re.S).group(1)
+        (self.r / "test_legacy.py").write_text(body)
+        cfg = self.r / ".harness/config.toml"
+        cfg.write_text(
+            cfg.read_text()
+            .replace('["@pending"]', '["python3", "-m", "unittest", "test_legacy"]')
+            .replace("required = false", "required = true")
+        )
+        self.assertTrue(verify(self.r, baseline=True)["passed"])
+        self.assertTrue(verify(self.r, "M03")["acceptance"]["M03"]["AC-003"])
+        (self.r / "legacy.py").write_text("def total(x): return 1")
+        failure = verify(self.r, "M03")
+        self.assertFalse(failure["passed"])
+        self.assertEqual(failure["regressions"], ["characterization"])
