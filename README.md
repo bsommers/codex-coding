@@ -2,8 +2,17 @@
 
 Turn a requirement into a tested milestone with a record another engineer can resume. Adopt the workflow in an empty directory, preserve an existing team's conventions, or document a legacy system before changing it. Python 3.11+ runs the core offline. The Responses runner is optional.
 
+Install for your account with [uv](https://docs.astral.sh/uv/).
+
 ```sh
-python3 -m pip install git+https://github.com/bsommers/codex-coding.git
+uv tool install https://github.com/bsommers/codex-coding/releases/download/v1.0.1/codex_harness-1.0.1-py3-none-any.whl
+```
+
+For a **system-wide installation** on Linux or macOS, run `make install-system` from this checkout. See [installation options](INSTALL.md) for prerequisites, upgrades and offline setup.
+
+Then run from any directory you own.
+
+```sh
 codex-harness init demo
 cd demo
 codex-harness doctor
