@@ -1,0 +1,10 @@
+[project]
+name = PROJECT_NAME
+
+[checks.structure]
+command = ["@validate"]
+required = true
+
+[runner]
+model = "gpt-5"
+max_turns = 4
