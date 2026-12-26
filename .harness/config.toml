@@ -1,0 +1,47 @@
+[project]
+name="codex-coding"
+
+[checks.structure]
+command = ["@validate"]
+required = true
+timeout_seconds = 120
+
+[checks.lint]
+command = ["ruff", "check", "src", "tests", "benchmarks"]
+required = true
+timeout_seconds = 120
+
+[checks.typecheck]
+command = ["mypy", "--check-untyped-defs", "src"]
+required = true
+timeout_seconds = 120
+
+[checks.benchmark]
+command = ["python3", "benchmarks/tasks/run.py"]
+required = true
+timeout_seconds = 120
+
+[checks.test-unit]
+command = ["python3", "-m", "unittest", "discover", "-s", "tests/unit"]
+required = true
+timeout_seconds = 120
+
+[checks.test-integration]
+command = ["python3", "-m", "unittest", "discover", "-s", "tests/integration"]
+required = true
+timeout_seconds = 120
+
+[checks.test-contract]
+command = ["python3", "-m", "unittest", "discover", "-s", "tests/contract"]
+required = true
+timeout_seconds = 120
+
+[checks.test-security]
+command = ["python3", "-m", "unittest", "discover", "-s", "tests/security"]
+required = true
+timeout_seconds = 120
+
+[checks.test-e2e]
+command = ["python3", "-m", "unittest", "discover", "-s", "tests/e2e"]
+required = true
+timeout_seconds = 120

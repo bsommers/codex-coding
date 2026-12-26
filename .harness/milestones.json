@@ -1,0 +1,651 @@
+{
+  "M00": {
+    "objective": "Repository foundation",
+    "scope": "Repository foundation",
+    "dependencies": [],
+    "deliverables": [
+      "Repository foundation"
+    ],
+    "acceptance": [
+      "AC-001"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Repository foundation"
+    ]
+  },
+  "M01": {
+    "objective": "Specifications and architecture",
+    "scope": "Specifications and architecture",
+    "dependencies": [
+      "M00"
+    ],
+    "deliverables": [
+      "Specifications and architecture"
+    ],
+    "acceptance": [
+      "AC-002"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Specifications and architecture"
+    ]
+  },
+  "M02": {
+    "objective": "Engineering templates",
+    "scope": "Engineering templates",
+    "dependencies": [
+      "M01"
+    ],
+    "deliverables": [
+      "Engineering templates"
+    ],
+    "acceptance": [
+      "AC-003"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Engineering templates"
+    ]
+  },
+  "M03": {
+    "objective": "CLI and installer",
+    "scope": "CLI and installer",
+    "dependencies": [
+      "M02"
+    ],
+    "deliverables": [
+      "CLI and installer"
+    ],
+    "acceptance": [
+      "AC-004"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "CLI and installer"
+    ]
+  },
+  "M04": {
+    "objective": "Legacy retrofit",
+    "scope": "Legacy retrofit",
+    "dependencies": [
+      "M03"
+    ],
+    "deliverables": [
+      "Legacy retrofit"
+    ],
+    "acceptance": [
+      "AC-005"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Legacy retrofit"
+    ]
+  },
+  "M05": {
+    "objective": "Codex configuration",
+    "scope": "Codex configuration",
+    "dependencies": [
+      "M04"
+    ],
+    "deliverables": [
+      "Codex configuration"
+    ],
+    "acceptance": [
+      "AC-006"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Codex configuration"
+    ]
+  },
+  "M06": {
+    "objective": "Verification engine",
+    "scope": "Verification engine",
+    "dependencies": [
+      "M05"
+    ],
+    "deliverables": [
+      "Verification engine"
+    ],
+    "acceptance": [
+      "AC-007"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Verification engine"
+    ]
+  },
+  "M07": {
+    "objective": "State and recovery",
+    "scope": "State and recovery",
+    "dependencies": [
+      "M06"
+    ],
+    "deliverables": [
+      "State and recovery"
+    ],
+    "acceptance": [
+      "AC-008"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "State and recovery"
+    ]
+  },
+  "M08": {
+    "objective": "Policy engine",
+    "scope": "Policy engine",
+    "dependencies": [
+      "M07"
+    ],
+    "deliverables": [
+      "Policy engine"
+    ],
+    "acceptance": [
+      "AC-009"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Policy engine"
+    ]
+  },
+  "M09": {
+    "objective": "Responses API proposal mode",
+    "scope": "Responses API proposal mode",
+    "dependencies": [
+      "M08"
+    ],
+    "deliverables": [
+      "Responses API proposal mode"
+    ],
+    "acceptance": [
+      "AC-010"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Responses API proposal mode"
+    ]
+  },
+  "M10": {
+    "objective": "Isolated execution",
+    "scope": "Isolated execution",
+    "dependencies": [
+      "M09"
+    ],
+    "deliverables": [
+      "Isolated execution"
+    ],
+    "acceptance": [
+      "AC-011"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Isolated execution"
+    ]
+  },
+  "M11": {
+    "objective": "Direct execution",
+    "scope": "Direct execution",
+    "dependencies": [
+      "M10"
+    ],
+    "deliverables": [
+      "Direct execution"
+    ],
+    "acceptance": [
+      "AC-012"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Direct execution"
+    ]
+  },
+  "M12": {
+    "objective": "Independent review",
+    "scope": "Independent review",
+    "dependencies": [
+      "M11"
+    ],
+    "deliverables": [
+      "Independent review"
+    ],
+    "acceptance": [
+      "AC-013"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Independent review"
+    ]
+  },
+  "M13": {
+    "objective": "Parallel execution",
+    "scope": "Parallel execution",
+    "dependencies": [
+      "M12"
+    ],
+    "deliverables": [
+      "Parallel execution"
+    ],
+    "acceptance": [
+      "AC-014"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Parallel execution"
+    ]
+  },
+  "M14": {
+    "objective": "Metrics and benchmarks",
+    "scope": "Metrics and benchmarks",
+    "dependencies": [
+      "M13"
+    ],
+    "deliverables": [
+      "Metrics and benchmarks"
+    ],
+    "acceptance": [
+      "AC-015"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Metrics and benchmarks"
+    ]
+  },
+  "M15": {
+    "objective": "Human documentation",
+    "scope": "Human documentation",
+    "dependencies": [
+      "M14"
+    ],
+    "deliverables": [
+      "Human documentation"
+    ],
+    "acceptance": [
+      "AC-016"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Human documentation"
+    ]
+  },
+  "M16": {
+    "objective": "AI documentation",
+    "scope": "AI documentation",
+    "dependencies": [
+      "M15"
+    ],
+    "deliverables": [
+      "AI documentation"
+    ],
+    "acceptance": [
+      "AC-017"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "AI documentation"
+    ]
+  },
+  "M17": {
+    "objective": "Examples and tutorials",
+    "scope": "Examples and tutorials",
+    "dependencies": [
+      "M16"
+    ],
+    "deliverables": [
+      "Examples and tutorials"
+    ],
+    "acceptance": [
+      "AC-018"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Examples and tutorials"
+    ]
+  },
+  "M18": {
+    "objective": "GitHub Actions",
+    "scope": "GitHub Actions",
+    "dependencies": [
+      "M17"
+    ],
+    "deliverables": [
+      "GitHub Actions"
+    ],
+    "acceptance": [
+      "AC-019"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "GitHub Actions"
+    ]
+  },
+  "M19": {
+    "objective": "Hardening",
+    "scope": "Hardening",
+    "dependencies": [
+      "M18"
+    ],
+    "deliverables": [
+      "Hardening"
+    ],
+    "acceptance": [
+      "AC-020"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Hardening"
+    ]
+  },
+  "M20": {
+    "objective": "Public publication",
+    "scope": "Public publication",
+    "dependencies": [
+      "M19"
+    ],
+    "deliverables": [
+      "Public publication"
+    ],
+    "acceptance": [
+      "AC-021"
+    ],
+    "checks": [
+      "structure",
+      "lint",
+      "typecheck",
+      "benchmark",
+      "test-unit",
+      "test-integration",
+      "test-contract",
+      "test-security",
+      "test-e2e"
+    ],
+    "files": [],
+    "decisions": [],
+    "blockers": [],
+    "limitations": [],
+    "remaining": [
+      "Public publication"
+    ]
+  }
+}

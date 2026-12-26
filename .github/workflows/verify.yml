@@ -1,0 +1,32 @@
+name: Verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[dev]'
+      - run: make doctor validate-docs validate-plan validate-instructions verify
+      - run: |
+          cd "$RUNNER_TEMP"
+          codex-harness init demo
+          codex-harness upgrade demo --apply
+          codex-harness verify --project demo
+      - if: matrix.python == '3.12'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          HARNESS_SANDBOX_TEST=1 python -m unittest discover -s tests/security
