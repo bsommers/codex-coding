@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-harness"
+version = "1.0.0"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+description = "Evidence-driven engineering workflows for developers and coding agents"
+readme = "README.md"
+
+[project.scripts]
+codex-harness = "codex_harness.cli:main"
+
+[tool.setuptools.package-data]
+codex_harness = ["templates/**/*", "prompts/*"]

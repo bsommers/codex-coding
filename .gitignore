@@ -1,0 +1,13 @@
+spec/
+.aws/
+.codex/
+.env*
+.venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.*_cache/
+.harness/*
+!.harness/config.toml
+!.harness/milestones.json
