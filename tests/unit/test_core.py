@@ -11,6 +11,17 @@ from codex_harness.workflows import effort
 
 
 class Core(unittest.TestCase):
+    def test_instruction_root_under_symlink(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d).resolve()
+            (base / "real/project").mkdir(parents=True)
+            (base / "alias").symlink_to(base / "real", target_is_directory=True)
+            root = base / "alias/project"
+            (root / "AGENTS.md").write_text("local")
+            self.assertEqual(discover(root), {"AGENTS.md": "local"})
+            with self.assertRaises(ValueError):
+                discover(root, "..")
+
     def test_instruction_order(self):
         with (
             tempfile.TemporaryDirectory() as d,
