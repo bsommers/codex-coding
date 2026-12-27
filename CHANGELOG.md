@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- Fixed instruction discovery under symlinked directories, including macOS temporary folders.
+- Make check targets now use the checkout’s .venv when available.
+
 ## 1.0.1
 
 - Added `make install-uv` for per-user installation and `make install-system` for a shared Python environment.

@@ -6,6 +6,7 @@ from .workspace import safe
 
 def discover(root, folder=".", settings=None, personal=False):
     options = settings or {}
+    root = root.resolve()
     target = (root / folder).resolve()
     parts = target.relative_to(root).parts
     if target.exists() and not target.is_dir():
