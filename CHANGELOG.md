@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Prefer uv in Python project guidance and use locked runs in the Python verification example.
 - Fixed instruction discovery under symlinked directories, including macOS temporary folders.
 - Make check targets now use the checkout’s .venv when available.
 

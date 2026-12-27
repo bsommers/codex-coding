@@ -16,6 +16,18 @@ class Project(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.r = Path(tmp.name)
 
+    def test_python_tooling_guidance(self):
+        for profile in ("minimal", "standard", "advanced"):
+            with self.subTest(profile=profile):
+                root = self.r / profile
+                root.mkdir()
+                install(root, profile, True)
+                guidance = (root / "AGENTS.md").read_text()
+                self.assertIn("uv add", guidance)
+                self.assertIn("uv run", guidance)
+                self.assertFalse((root / "pyproject.toml").exists())
+                self.assertFalse((root / "uv.lock").exists())
+
     def test_install(self):
         r = self.r
         (r / "AGENTS.md").write_text("custom")
