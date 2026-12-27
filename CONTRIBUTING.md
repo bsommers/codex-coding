@@ -3,7 +3,8 @@
 Start from the [project index](docs/INDEX.md). Discuss contract or policy changes first. Use a separate branch and a Python 3.11+ virtual environment.
 
 ```sh
-python -m pip install -e '.[dev]'
+uv venv
+uv pip install -e '.[dev]'
 make doctor
 make verify
 ```

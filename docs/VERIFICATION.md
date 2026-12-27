@@ -1,12 +1,12 @@
 # Verification
 
-Install development tools with `python3 -m pip install '.[dev]'` in an active virtual environment. Run `make verify` at the distribution root. The CLI equivalent is `codex-harness verify`. Each Make target has the same CLI name. See Makefile for categories. Inspect .harness/config.toml for exact arguments and rerun individual commands interactively for raw diagnostics. Logs retain outcome summaries only.
+Use `uv venv` if needed, then `uv pip install -e '.[dev]'`. Without uv, install development tools with `python3 -m pip install '.[dev]'` in an active virtual environment. Run `make verify` at the distribution root. The CLI equivalent is `codex-harness verify`. Each Make target has the same CLI name. See Makefile for categories. Inspect .harness/config.toml for exact arguments and rerun individual commands interactively for raw diagnostics. Logs retain outcome summaries only.
 
-In a downstream project append this table after adding discoverable tests.
+For a downstream Python project with a committed uv.lock, install uv locally and in CI, then append this table to .harness/config.toml after adding discoverable tests. For other environments, keep the existing test command.
 
 ```toml
 [checks.unit]
-command = ["python3", "-m", "unittest", "discover", "-s", "tests"]
+command = ["uv", "run", "--locked", "python", "-m", "unittest", "discover", "-s", "tests"]
 required = true
 timeout_seconds = 120
 ```
